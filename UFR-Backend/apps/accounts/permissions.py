@@ -1,0 +1,37 @@
+from rest_framework.permissions import BasePermission
+
+
+class IsAdminUserRole(BasePermission):
+
+    def has_permission(self, request, view):
+        user = request.user
+
+        return bool(
+            user
+            and user.is_authenticated
+            and (user.is_superuser or user.role == "ADMIN")
+        )
+
+
+class IsRestaurant(BasePermission):
+
+    def has_permission(self, request, view):
+        user = request.user
+
+        return bool(
+            user
+            and user.is_authenticated
+            and user.role == "RESTAURANT"
+        )
+
+
+class IsVolunteer(BasePermission):
+
+    def has_permission(self, request, view):
+        user = request.user
+
+        return bool(
+            user
+            and user.is_authenticated
+            and user.role == "VOLUNTEER"
+        )

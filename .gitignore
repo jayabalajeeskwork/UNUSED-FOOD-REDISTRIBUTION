@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+*.sqlite3
+media/
+
+# Node
+node_modules/
+dist/
+UFR-Frontend/.env
+
+# Editor
+.vscode/
